@@ -46,6 +46,8 @@ Installation of the npm package:
 > npm install hashy
 ```
 
+TypeScript declarations are included.
+
 ## Command line
 
 Hashy also comes with a `hashy` executable, install it globally to use

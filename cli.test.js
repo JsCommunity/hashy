@@ -2,6 +2,7 @@
 
 const { describe, it } = require("node:test");
 const assert = require("assert");
+const { execFile } = require("node:child_process");
 
 const cli = require("./cli.js");
 const hashy = require("./index.js");
@@ -142,6 +143,35 @@ describe("cli", function () {
   it("displays the version number", function () {
     return captureLog(() => cli(["--version"])).then(function (output) {
       assert.strictEqual(output, require("./package.json").version);
+    });
+  });
+
+  describe("as a command", function () {
+    const run = (...args) =>
+      new Promise((resolve) => {
+        execFile(
+          process.execPath,
+          [require.resolve("./cli.js"), ...args],
+          (error, stdout, stderr) =>
+            resolve({ code: error ? error.code : 0, stdout, stderr }),
+        );
+      });
+
+    it("prints only the message on a wrong password", async function () {
+      const hash = await hashy.hash("secret", "bcrypt");
+      assert.deepStrictEqual(await run("wrong", hash), {
+        code: 1,
+        stdout: "",
+        stderr: "not ok\n",
+      });
+    });
+
+    it("prints only the message on an invalid hash", async function () {
+      assert.deepStrictEqual(await run("secret", "foo"), {
+        code: 1,
+        stdout: "",
+        stderr: "invalid hash foo\n",
+      });
     });
   });
 
