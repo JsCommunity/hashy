@@ -157,7 +157,7 @@ registerAlgorithm({
       return true;
     }
 
-    // Otherwise, let the default algorithm decides.
+    // Otherwise, let the generic option comparison decide.
   },
   verify: (password, hash) => {
     // See: https://github.com/ncb000gt/node.bcrypt.js/issues/175#issuecomment-26837823
@@ -213,11 +213,11 @@ function getAlgorithmFromHash(hash) {
  * Hashes a password.
  *
  * @param {string} password The password to hash.
- * @param {integer} algo Identifier of the algorithm to use.
- * @param {object} options Options for the algorithm.
- * @param {function} callback Optional callback.
+ * @param {string} [algo] Name of the algorithm to use.
+ * @param {object} [options] Options for the algorithm.
+ * @param {function} [callback] Optional callback.
  *
- * @return {object} A promise which will receive the hashed password.
+ * @return {Promise<string>} The hashed password.
  */
 function hash(password, algo, options) {
   algo = getAlgorithmByName(algo || DEFAULT_ALGO);
@@ -255,8 +255,8 @@ exports.getInfo = getInfo;
  * algorithm and options.
  *
  * @param {string} hash The hash to analyse.
- * @param {integer} algo The algorithm to use.
- * @param {options} options The options to use.
+ * @param {string} [algo] Name of the algorithm to use.
+ * @param {object} [options] The options to use.
  *
  * @return {boolean} Whether the hash needs to be recomputed.
  */
@@ -297,9 +297,9 @@ exports.needsRehash = needsRehash;
  *
  * @param {string} password The password.
  * @param {string} hash The hash.
- * @param {function} callback Optional callback.
+ * @param {function} [callback] Optional callback.
  *
- * @return {object} A promise which will receive a boolean.
+ * @return {Promise<boolean>} Whether they match.
  */
 function verify(password, hash) {
   return getAlgorithmFromHash(hash).verify(password, hash);
