@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file, following [Keep
 
 ## Unreleased
 
+## 0.15.0 - 2026-12-14
+
 ### Added
 
 - TypeScript declarations.
