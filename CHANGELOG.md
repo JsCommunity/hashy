@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file, following [Keep
 
 ## Unreleased
 
+### Added
+
+- TypeScript declarations.
+
 ### Changed
 
 - Requires argon2 0.45.3 or later.

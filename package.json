@@ -23,6 +23,7 @@
   "bin": {
     "hashy": "cli.js"
   },
+  "types": "index.d.ts",
   "directories": {
     "example": "./examples"
   },
@@ -40,14 +41,17 @@
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "test": "node --test",
+    "test:types": "tsc --noEmit --strict index.test-d.ts",
     "prepare": "husky"
   },
   "files": [
     "index.js",
+    "index.d.ts",
     "cli.js"
   ]
 }
