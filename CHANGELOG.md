@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file, following [Keep
 
 ## Unreleased
 
+### Changed
+
+- Requires argon2 0.45.3 or later.
+
 ## 0.14.0 - 2026-10-20
 
 ### Breaking changes
