@@ -31,16 +31,16 @@
     "url": "https://github.com/JsCommunity/hashy"
   },
   "dependencies": {
-    "argon2": "^0.45.0",
+    "argon2": "^0.45.3",
     "bcryptjs": "^3.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.13.0",
-    "globals": "^17.13.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.4.2"
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3"
   },
   "scripts": {
     "test": "node --test",
