@@ -84,7 +84,11 @@ function prettyFormat(value) {
   }
 
   if (value instanceof Error) {
-    return `${value.message}\n${value.stack}`;
+    // Plain `Error`s report invalid input (wrong password, bad hash or
+    // option): a stack trace would only be noise. Other errors are bugs.
+    return Object.getPrototypeOf(value) === Error.prototype
+      ? value.message
+      : value.stack;
   }
 
   return JSON.stringify(value, null, 2);

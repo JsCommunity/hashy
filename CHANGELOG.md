@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file, following [Keep
 ### Changed
 
 - Requires argon2 0.45.3 or later.
+- CLI: errors caused by the input (wrong password, invalid hash or option) print only their message, without a stack trace.
 
 ## 0.14.0 - 2026-10-20
 
